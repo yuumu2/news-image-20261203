@@ -71,21 +71,21 @@ def masthead():
           bold=True, minimum=45)
     rule(85, INK, 2)
     line(LEFT, 94, "ONE DAY IN 15 STORIES", 30, True)
-    line(RIGHT, 102, "15 STORIES · 5 REGIONS · 8 FIELDS · EVERY STORY SOURCED, DATED & TAGGED",
+    line(RIGHT, 102, "15 STORIES · 7 REGIONS · 8 FIELDS · EVERY STORY SOURCED, DATED & TAGGED",
          13, color=SLATE, anchor="rt")
     block(LEFT, 126, RIGHT - LEFT,
-          "Strikes kill at least 17 in Ukraine as NATO meets, NASA's Europa Clipper swings past Earth, "
-          "and India's upper house takes up a bigger parliament — one Thursday, fifteen stories.",
+          "Russia's strikes kill at least 24 in Ukraine, Iran threatens US data centres over Hormuz, "
+          "and Nepal declares 3,915 missing dead — one Thursday, fifteen stories.",
           16, 2)
 
 
 def numbers():
     entries = [
-        ("17+", "people killed in Russia's latest strikes across Ukraine"),
-        ("60", "Patriot interceptors Ukraine seeks, awaiting Pentagon approval"),
+        ("24+", "people killed across Ukraine in Russia's latest strikes"),
+        ("3,915", "people missing in Nepal's August floods, declared dead on Thursday"),
+        ("500", "Gaza stabilisation troops the force says it can deploy within 60 days"),
+        ("€112bn", "EU output lost to the summer's extreme weather, a study published Thursday says"),
         ("3,140 km", "Europa Clipper's closest pass to Earth on Thursday"),
-        ("850", "proposed new maximum size of India's Lok Sabha"),
-        ("$50B", "plea for a new US air traffic control system"),
     ]
     rule(166, INK)
     for index, (value, label) in enumerate(entries):
@@ -93,44 +93,47 @@ def numbers():
         if index:
             draw.line((x, 174, x, 229), fill=RULE)
         line(x + 10, 173, value, 34, True, RED if index in (0, 2) else INK)
-        block(x + 10, 205, 175, label, 12, 2, minimum=10, color=SLATE, leading=2)
+        if len(wrap(label, 175, font(10))) > 2:
+            block(x + 10, 205, 175, label, 10, 3, color=SLATE, leading=0)
+        else:
+            block(x + 10, 205, 175, label, 12, 2, minimum=10, color=SLATE, leading=2)
     rule(235, INK)
 
 
 STORIES = [
-    ("EUROPE", "CONFLICT", "REPORTED", "Reuters",
-     "Russia's strikes kill at least 17 across Ukraine",
-     "Kyiv says 10 killed and 50+ injured in a day of drone strikes; Zelensky appeals for more air defences."),
+    ("EUROPE", "CONFLICT", "REPORTED", "Democracy Now! / UN / Al Jazeera",
+     "Russia's strikes kill at least 24 across Ukraine; Kyiv hit for a third straight day",
+     "Among the most intense strikes on Kyiv since 2022, the UN says; Germany's embassy was damaged."),
+    ("MIDDLE EAST", "CONFLICT", "REPORTED", "Democracy Now!",
+     "Iran threatens AI data centres as Hormuz fighting escalates",
+     "The IRGC says another tanker exploded on an Iranian mine in the strait; Tehran vows to hit US data centres."),
     ("SPACE", "SCIENCE", "OFFICIAL", "NASA",
-     "Europa Clipper slingshots past Earth toward Jupiter",
+     "Europa Clipper slingshots past Earth on its way to Jupiter",
      "Closest pass at 3:14 p.m. EST, about 3,140 km up, west of Africa; arrival at Jupiter due in 2030."),
-    ("MIDDLE EAST", "POLITICS", "REPORTED", "Al Jazeera",
-     "Eisenkot–Bennett pact shakes Netanyahu's hold on power",
-     'The opposition pact directly challenges the PM, who answered by calling for "Zionist unity".'),
-    ("ASIA", "POLITICS", "REPORTED", "The Hindu",
-     "India's delimitation bills reach the Rajya Sabha",
-     "The upper house takes up bills raising the Lok Sabha cap from 550 toward 850; 363 MPs backed them on Tuesday."),
-    ("EUROPE", "POLITICS", "REPORTED", "UA.NEWS",
-     "EU ministers weigh new visa curbs on Russians",
-     "Interior ministers discuss tighter visas for tourists, athletes and military personnel."),
-    ("NORTH AMERICA", "POLITICS", "REPORTED", "PBS News",
+    ("MIDDLE EAST", "POLITICS", "REPORTED", "Reuters",
+     "Gaza force to deploy up to 500 troops within 60 days",
+     "Its commander says the first troops will secure sites and routes in Rafah, with a logistics base ready."),
+    ("ASIA", "POLITICS", "REPORTED", "DW / DD News",
+     "India's parliament passes the delimitation bills",
+     "The Rajya Sabha approved them after a marathon debate, raising the Lok Sabha cap from 550 toward 850."),
+    ("NORTH AMERICA", "POLITICS", "REPORTED", "Democracy Now!",
      "Congress passes bill to force release of more Epstein records",
-     "House and Senate back the release, letting states and victims sue the federal government."),
-    ("EUROPE", "ENERGY", "OFFICIAL", "FuelCellWorks",
-     "Fourth EU Hydrogen Bank auction opens",
-     "The next round of EU support for green hydrogen production."),
-    ("NORTH AMERICA", "DISASTER", "REPORTED", "Washington State Standard",
-     "Trump approves disaster aid for Washington wildfires",
-     "The governor says the state is getting virtually all the aid it requested."),
-    ("NORTH AMERICA", "TECHNOLOGY", "CLAIM", "Times of India",
-     "Parents sue Google over Gemini AI in schools",
-     "The suit seeks the assistant's removal from classrooms."),
-    ("NORTH AMERICA", "AVIATION", "REPORTED", "PBS News",
-     "Duffy pleads for $50B air traffic control rebuild",
-     "A plea to fund a new US air traffic control system."),
-    ("ASIA", "MARKETS", "REPORTED", "Bloomberg",
-     "Asian stocks set for modest gains as chip rally pauses",
-     "Investors rotate out of chipmakers after a mixed Wall Street session."),
+     "The Senate voted unanimously and the House 419–4; the Epstein Files Act II now goes to President Trump."),
+    ("ASIA", "DISASTER", "REPORTED", "Al Jazeera / AFP",
+     "Nepal declares 3,915 missing flood victims dead",
+     "Families can now claim compensation, months after August's glacier floods."),
+    ("NORTH AMERICA", "TECHNOLOGY", "REPORTED", "Reuters",
+     "Tech giants urge post-quantum encryption shift",
+     "Eight tech giants back the NSA call to upgrade encryption against AI threats."),
+    ("EUROPE", "CLIMATE", "REPORTED", "Wall Street Journal",
+     "Europe's extreme summer may cost the EU €112bn",
+     "A Mannheim study published Thursday puts the output loss near Bulgaria's annual output."),
+    ("AFRICA", "POLITICS", "REPORTED", "DW",
+     "African leaders push to end reliance on outside money",
+     "In Accra, Mahama urges one African voice and gives the Accra Reset 60 days."),
+    ("NORTH AMERICA", "TECHNOLOGY", "REPORTED", "AFP",
+     "Nvidia's Huang grilled by US lawmakers",
+     "Senators asked about alleged chip smuggling to China after his top lawyer contradicted him."),
 ]
 TRUST = {"OFFICIAL": "#1E7A46", "REPORTED": "#3E5C82", "CLAIM": "#B07C10"}
 
@@ -144,58 +147,70 @@ def icon(number, x, y, size):
                      (35, 25), (33, 35), (21, 40)], fill=INK)
         pen.polygon([(13, 34), (19, 40), (8, 45)], fill=RED)
     elif number == 2:
+        pen.polygon([(5, 20), (46, 20), (38, 29), (12, 29)], fill=INK)
+        pen.rectangle((10, 11, 19, 19), fill=INK)
+        pen.rectangle((22, 15, 39, 19), fill=RED)
+        pen.line([(4, 34), (11, 31), (18, 34), (25, 31), (32, 34), (39, 31), (47, 34)],
+                 fill=INK, width=2)
+        pen.ellipse((34, 38, 43, 47), fill=RED)
+        pen.line((38, 36, 38, 49), fill=RED, width=2)
+        pen.line((31, 42, 46, 42), fill=RED, width=2)
+    elif number == 3:
         pen.ellipse((5, 22, 34, 48), outline=INK, width=3)
         pen.arc((11, 21, 27, 49), 50, 280, fill=INK, width=2)
         pen.line((7, 36, 32, 36), fill=INK, width=2)
         pen.rectangle((27, 12, 48, 18), fill=RED)
         pen.rectangle((34, 8, 41, 22), fill=INK)
-    elif number == 3:
-        for pole, top, color in [(10, 10, INK), (30, 17, RED)]:
-            pen.line((pole, top, pole, 43), fill=INK, width=3)
-            pen.polygon([(pole, top), (pole + 17, top + 4), (pole + 17, top + 16),
-                         (pole, top + 12)], fill=color)
     elif number == 4:
+        pen.polygon([(12, 25), (26, 20), (40, 25), (37, 39), (26, 47), (15, 39)],
+                    fill=INK)
+        pen.line((24, 6, 24, 34), fill=INK, width=3)
+        pen.polygon([(25, 7), (42, 9), (42, 18), (25, 16)], fill=RED)
+        pen.line([(20, 33), (25, 38), (33, 29)], fill=PANEL, width=3)
+    elif number == 5:
         pen.pieslice((11, 11, 41, 43), 180, 360, fill=INK)
         pen.line((26, 6, 26, 15), fill=INK, width=3)
         pen.rectangle((8, 28, 44, 31), fill=RED)
         for column in (12, 24, 36):
             pen.rectangle((column, 32, column + 4, 42), fill=INK)
         pen.rectangle((8, 43, 44, 46), fill=INK)
-    elif number == 5:
-        pen.rounded_rectangle((11, 6, 41, 46), radius=4, fill=INK)
-        pen.ellipse((17, 13, 35, 31), outline=PANEL, width=2)
-        pen.ellipse((22, 13, 30, 31), outline=PANEL)
-        pen.line((17, 22, 35, 22), fill=PANEL)
-        pen.line((20, 37, 32, 37), fill=PANEL, width=2)
     elif number == 6:
         pen.line([(7, 41), (7, 12), (23, 12), (29, 18), (45, 18), (45, 41),
                   (7, 41)], fill=INK, width=3, joint="curve")
         pen.line((8, 24, 45, 24), fill=RED, width=3)
     elif number == 7:
-        pen.polygon([(26, 6), (12, 27), (40, 27)], fill=INK)
-        pen.ellipse((11, 17, 41, 46), fill=INK)
-        pen.arc((16, 24, 34, 41), 85, 177, fill=PANEL, width=2)
+        pen.polygon([(8, 25), (22, 11), (36, 25)], fill=INK)
+        pen.rectangle((13, 23, 31, 37), fill=INK)
+        pen.rectangle((20, 26, 25, 33), fill=PANEL)
+        pen.polygon([(5, 36), (13, 31), (22, 35), (30, 32), (36, 24), (45, 25),
+                     (40, 32), (47, 36), (47, 44), (5, 44)], fill=RED)
     elif number == 8:
-        pen.polygon([(24, 5), (35, 19), (38, 13), (45, 31), (40, 43),
-                     (28, 47), (14, 42), (8, 33), (11, 23), (16, 30)], fill=RED)
-        pen.polygon([(27, 26), (34, 37), (30, 45), (22, 43), (19, 37)], fill=PANEL)
+        pen.rounded_rectangle((16, 6, 36, 33), radius=9, outline=INK, width=4)
+        pen.rounded_rectangle((10, 23, 42, 45), radius=4, fill=INK)
+        pen.ellipse((22, 28, 30, 36), fill=PANEL)
+        pen.line((26, 34, 26, 40), fill=PANEL, width=3)
     elif number == 9:
-        pen.polygon([(5, 12), (17, 11), (26, 16), (35, 11), (47, 12), (47, 40),
-                     (36, 38), (26, 43), (16, 38), (5, 40)], fill=INK)
-        pen.line((26, 17, 26, 38), fill=PANEL, width=2)
-        for row in (21, 28):
-            pen.line([(10, row), (17, row), (22, row + 3)], fill=PANEL, width=2)
-            pen.line([(30, row + 3), (35, row), (42, row)], fill=PANEL, width=2)
+        pen.ellipse((10, 12, 27, 29), fill=RED)
+        for ray in [(18, 5, 18, 9), (18, 32, 18, 37), (4, 20, 8, 20),
+                    (29, 20, 32, 20), (7, 9, 10, 12), (27, 12, 30, 9),
+                    (7, 32, 10, 29), (27, 29, 30, 32)]:
+            pen.line(ray, fill=RED, width=2)
+        pen.rounded_rectangle((35, 7, 43, 39), radius=4, fill=INK)
+        pen.ellipse((32, 33, 46, 47), fill=INK)
+        pen.line((39, 18, 39, 40), fill=PANEL, width=2)
+        pen.ellipse((36, 37, 42, 43), fill=RED)
     elif number == 10:
-        pen.polygon([(10, 12), (42, 12), (36, 25), (32, 25), (34, 45),
-                     (18, 45), (20, 25), (16, 25)], fill=INK)
-        for column in (17, 24, 31):
-            pen.rectangle((column, 15, column + 4, 19), fill=PANEL)
-        pen.line((26, 7, 26, 12), fill=RED, width=3)
+        pen.ellipse((6, 6, 39, 39), outline=INK, width=3)
+        pen.ellipse((15, 6, 30, 39), outline=INK, width=2)
+        pen.line((7, 22, 38, 22), fill=INK, width=2)
+        pen.ellipse((27, 27, 47, 47), fill=RED, outline=PANEL, width=2)
+        pen.ellipse((32, 32, 42, 42), outline=PANEL, width=2)
     else:
-        pen.line([(9, 9), (9, 42), (45, 42)], fill=INK, width=3)
-        pen.line([(14, 34), (23, 25), (30, 29), (43, 12)], fill=RED, width=3)
-        pen.polygon([(33, 13), (44, 10), (44, 21)], fill=RED)
+        for contact in (17, 26, 35):
+            pen.line((contact, 5, contact, 47), fill=INK, width=3)
+            pen.line((5, contact, 47, contact), fill=INK, width=3)
+        pen.rounded_rectangle((11, 11, 41, 41), radius=4, fill=INK)
+        pen.rectangle((19, 19, 33, 33), fill=RED, outline=PANEL, width=2)
     tile = tile.resize((size, size), Image.Resampling.LANCZOS)
     image.paste(tile, (x, y), tile)
 
@@ -225,10 +240,15 @@ def card(number, x, y, width, height, lead):
     block(x + pad + icon_size + 7, y + 14, inner - icon_size - 29,
           f"{region} · {field}", 12 if lead else 10, 2, bold=True, color=RED,
           leading=2)
+    headline_size, headline_minimum, headline_lines = (19, 16, 2) if lead else (14, 13, 3)
+    support_size = 13 if lead else 10
+    if number == 1:
+        headline_size, headline_minimum, headline_lines = 15, 15, 3
+        support_size = 10
     head_end = block(x + pad, y + (58 if lead else 37), inner, headline,
-                     19 if lead else 14, 2 if lead else 3, bold=True,
-                     minimum=16 if lead else 13, leading=1)
-    support_end = block(x + pad, head_end + 3, inner, support, 13 if lead else 10,
+                     headline_size, headline_lines, bold=True,
+                     minimum=headline_minimum, leading=1)
+    support_end = block(x + pad, head_end + 3, inner, support, support_size,
                         2 if lead else 3, color=SLATE, minimum=10, leading=1)
     footer_y = y + height - (21 if lead else 19)
     if support_end > footer_y:
@@ -305,7 +325,7 @@ LAND = """
 def geography():
     rule(700, INK)
     line(LEFT, 708, "WHERE IT HAPPENED", 16, True)
-    line(LEFT, 729, "EUROPE 3 · N AMERICA 4 · ASIA 2 · MIDDLE EAST 1 · SPACE 1",
+    line(LEFT, 729, "EUROPE 3 · MIDDLE EAST 4 · N AMERICA 3 · ASIA 2 · AFRICA 1 · S AMERICA 1 · SPACE 1",
          12, color=SLATE)
     map_x, map_y, map_w, map_h = 38, 745, 555, 115
     for row, cells in enumerate(LAND):
@@ -315,10 +335,10 @@ def geography():
                 y = map_y + (row + 0.5) * map_h / len(LAND)
                 draw.ellipse((x - 1.1, y - 1, x + 1.1, y + 1), fill="#B8BCC1")
     pins = [
-        (50.4, 30.5, 0, -6), (14.0, -25.0, 0, 0), (31.8, 35.2, 5, 5),
-        (28.6, 77.2, 0, 0), (50.8, 4.4, -8, -5), (38.9, -77.0, -9, -5),
-        (51.5, 5.5, 6, 6), (47.4, -120.5, 0, -8), (37.5, -122.0, 0, 8),
-        (39.5, -76.5, 10, 6), (35.7, 139.7, 0, 0),
+        (50.4, 30.5, 0, -6), (26.5, 56.3, 0, 0), (14.0, -25.0, 0, 0),
+        (31.3, 34.3, -10, 8), (28.6, 77.2, 0, 0), (38.9, -77.0, -9, -5),
+        (27.7, 85.3, 10, -8), (39.5, -76.5, 10, 6), (51.5, 5.5, 6, 6),
+        (5.6, -0.2, 0, 0), (40.3, -75.7, -9, 16),
     ]
     positions = []
     for number, (lat, lon, dx, dy) in enumerate(pins, 1):
@@ -335,11 +355,11 @@ def geography():
     draw.line((610, 708, 610, 858), fill=RULE)
     line(626, 708, "THE DAY IN UTC", 16, True)
     entries = [
-        ("OVERNIGHT", "Drone strikes on Kyiv kill 10 and injure more than 50, authorities say"),
-        ("MORNING", "EU interior ministers gather to weigh new visa curbs on Russians"),
-        ("DAYTIME", "India's Rajya Sabha takes up the delimitation bills passed Tuesday"),
+        ("OVERNIGHT", "Russian strikes kill four more in Kyiv; the Ukraine-wide toll reaches at least 24"),
+        ("MORNING", "Nepal declares 3,915 of its missing flood victims dead"),
+        ("DAYTIME", "Iran threatens AI data centres as another tanker hits a Hormuz mine"),
         ("20:14 UTC", "Europa Clipper's closest pass to Earth — 3:14 p.m. EST, west of Africa"),
-        ("EVENING", "NATO ministers meet in Brussels as Poland presses for missile shootdowns"),
+        ("EVENING", "Gaza force: up to 500 troops can deploy to Rafah within 60 days"),
     ]
     draw.line((629, 737, 629, 847), fill=RULE)
     for index, (time, detail) in enumerate(entries):
@@ -361,18 +381,19 @@ def closing_bands():
          11, True)
     block(307, 890, RIGHT - 307,
           "Warren Buffett died Tue 1 Dec · Michael Caine died Tue 1 Dec · "
-          "'Slopaganda' named Oxford Word of the Year Mon 1 Dec · Kim–Xi talks in Beijing Mon 1 Dec · "
-          "NZ–India Test series ended Tue 1 Dec · ESA Gaia star release Wed 2 Dec · "
-          "PNG voted down Bougainville's bid Wed 2 Dec · 224-dead Mauritania boat toll confirmed Wed 2 Dec",
+          "'Slopaganda' named Oxford Word of the Year 1 Dec · Kim–Xi talks in Beijing 1 Dec · "
+          "NZ–India Test series ended Tue 1 Dec · ESA's Gaia star release Wed 2 Dec · "
+          "Florida's 21st execution of 2026 was 2 Dec · Mauritania boat capsized Tue 1 Dec — "
+          "its 224 toll was reported Thu, but the sinking was Tuesday's",
           11, 3, color=SLATE, leading=1)
     rule(928, INK)
     line(LEFT, 935, "ALSO ON THURSDAY — 4 MORE STORIES", 16, True)
     rule(954)
     items = [
-        ("EUROPE", "EU Competitiveness Council opens in Brussels (Thu–Fri): 'Made in Europe' plan"),
-        ("EUROPE", "Choose Europe 2026 conference opens in Berlin: research, innovation and talent"),
-        ("N AMERICA", "US Capitol Christmas Tree lit on the West Lawn — the first tree from Idaho"),
-        ("N AMERICA", "Tesla holds its 2026 annual meeting on Thursday"),
+        ("MIDDLE EAST", "Storm floods more than 20,000 tents sheltering displaced Palestinians across Gaza"),
+        ("MIDDLE EAST", "Debris from an intercepted Houthi missile injures 4 people in Riyadh"),
+        ("S AMERICA", "Brazil's economy shrinks 0.4% in the third quarter, Rio Times reports"),
+        ("EUROPE", "Fourth EU Hydrogen Bank auction opens: the next round of green hydrogen support"),
     ]
     for index, (tag, headline) in enumerate(items):
         row, column = divmod(index, 2)
@@ -382,7 +403,7 @@ def closing_bands():
         block(x + tag_width, y, 478 - tag_width, headline, 12, 1, minimum=8)
     rule(992)
     line(LEFT, 1000,
-         "Compiled on Thursday 3 December 2026, as the day unfolded · Sources named on every card · Pictures drawn in code, not photos",
+         "Compiled after Thursday 3 December 2026 ended, from the full day's reporting · Sources named on every card · Pictures drawn in code, not photos",
          12, color=SLATE)
 
 
